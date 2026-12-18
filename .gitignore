@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.data/
+*.log
+*.tsbuildinfo
+.env*
+next-env.d.ts
+
+.vercel/
+*.pem
+*.key

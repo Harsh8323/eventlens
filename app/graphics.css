@@ -1,0 +1,227 @@
+.grid-blue {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--blue);
+  color: white;
+  background-image:
+    linear-gradient(#ffffff0d 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 12.5% 17%;
+  background-position: center;
+  overflow: hidden;
+}
+.thread,
+.metrics-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.thread {
+  stroke: var(--lime);
+  stroke-width: 50;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sample-card {
+  background: #202020;
+  position: absolute;
+  color: #fff;
+  letter-spacing: -0.035em;
+  border-radius: 1.8em;
+  box-shadow:
+    0 0 0 1px #ffffff18 inset,
+    0 8px 12px #0000000b;
+  padding: 1.35em;
+  transform: rotate(var(--tilt));
+  line-height: 1.16;
+  font-weight: 550;
+  font-size: var(--unit);
+  width: 14em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: arrive 0.5s var(--delay) cubic-bezier(0.2, 0.78, 0.27, 1.2)
+    backwards;
+}
+.sample-card > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dots-card {
+  --tilt: -12deg;
+  --delay: 1.02s;
+  left: 24%;
+  top: 10.6%;
+  background: #303030;
+  aspect-ratio: 1;
+}
+.dots-card > div:first-child {
+  color: #b4b4b4;
+}
+.dots-card strong {
+  font-size: 1.18em;
+  color: white;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35em;
+  margin-top: 0.7em;
+  grid-template-rows: repeat(7, 1fr);
+  height: 9.2em;
+}
+.dots i {
+  width: 1.14em;
+  height: 1.14em;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  color: #141414;
+  background: #525252;
+  border-radius: 50%;
+  font-weight: 750;
+  font-family: Arial;
+  line-height: 1;
+}
+.dots i[data-color="1"] {
+  background: white;
+}
+.dots i[data-color="2"] {
+  background: var(--lime);
+}
+.spark-card {
+  --tilt: -10deg;
+  --delay: 0.83s;
+  left: 37%;
+  top: 19%;
+  width: 15.7em;
+  height: 9em;
+  box-shadow: -3px 6px 18px #0002;
+  justify-content: flex-end;
+}
+.spark-card > svg {
+  width: 64%;
+  height: 68%;
+  color: var(--lime);
+  position: absolute;
+  right: 6%;
+  top: 8%;
+}
+.cursor {
+  position: absolute;
+  top: 15%;
+  left: 9%;
+  width: 2.6em;
+  height: 2.6em;
+  display: grid;
+  place-items: center;
+  color: #1b1b1b;
+  background: var(--lime);
+  border-radius: 50%;
+}
+.cursor svg {
+  width: 54%;
+  height: 54%;
+  fill: currentColor;
+}
+.sample-card small {
+  font-size: 0.79em;
+  color: #aaa;
+  font-weight: 500;
+  display: block;
+  margin-top: 0.14em;
+}
+.bars-card {
+  --tilt: 14deg;
+  --delay: 0.65s;
+  top: 18.3%;
+  right: 9.5%;
+  width: 12.6em;
+  height: 14.5em;
+  padding: 1.3em;
+}
+.bars-card > div:first-child svg {
+  width: 1em;
+  height: 1em;
+  fill: var(--lime);
+  color: var(--lime);
+}
+.mini-bars {
+  display: flex;
+  gap: 0.48em;
+}
+.mini-bars > div {
+  width: 50%;
+  font-size: 0.88em;
+}
+.mini-bars span {
+  display: flex;
+  margin-top: 0.6em;
+  align-items: flex-end;
+  height: 8.6em;
+  background:
+    linear-gradient(transparent 49%, #353535 50%, transparent 51%), #292929;
+  border-radius: 0.7em;
+}
+.mini-bars i {
+  width: 100%;
+  background: var(--lime);
+  border-radius: 0.65em;
+}
+.mini-bars > div + div i {
+  background: white;
+}
+.ink {
+  position: relative;
+  font-family: "Caveat Brush", cursive;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: white;
+  letter-spacing: -0.042em;
+  line-height: 0.75;
+  white-space: nowrap;
+  display: inline-block;
+  transform: rotate(-4deg);
+  isolation: isolate;
+  margin-left: 0.05em;
+}
+.ink:before {
+  position: absolute;
+  content: "";
+  inset: -0.03em -0.095em -0.13em;
+  background: #242424;
+  border-radius: 0.26em 0.22em 0.24em 0.22em;
+  z-index: -2;
+  transform: rotate(1deg);
+}
+.ink:after {
+  content: attr(data-ink);
+  color: #242424;
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0.235em #242424;
+  z-index: -1;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-15%) rotate(0) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--tilt));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
